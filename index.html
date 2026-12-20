@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-mode="sample">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Execute Odds · Synthetic sample</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="wrap mast">
+  <h1><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path fill="#63e3dc" d="M2 4h28l-6 6H2zM2 13h18l-6 6H2zM2 22h10l-6 6H2z"/><path fill="white" d="M30 13v15H15z"/></svg>Execute Odds</h1>
+  <div id="source">SAMPLE / Synthetic data</div>
+  <button id="reset" type="button">↺ &nbsp; Reset</button>
+</div></header>
+<div class="wrap">
+ <div id="failure" role="alert" hidden>Unable to load the scouting package. Open index.html from its complete, extracted folder.</div>
+ <div id="board" hidden>
+  <nav aria-label="Matchup">
+   <label>My team<select id="selMy"></select></label>
+   <label>Opponent<select id="selOpp"></select></label>
+   <label>Map<select id="selMap"></select></label>
+   <div id="segSide" role="group" aria-label="Side"><button data-side="attack">Attack</button><button data-side="defence">Defence</button></div>
+   <label class="toggle"><input type="checkbox" id="chkSelf">Scout myself</label>
+  </nav>
+  <div id="banner" hidden></div>
+  <section id="empty" hidden><h2>No usable rounds</h2><p id="emptyText"></p><button id="recover">Return to first available map</button></section>
+  <main>
+   <section id="mapPane">
+    <div class="field">
+     <div class="head"><h2 id="mapTitle"></h2><label><input type="checkbox" id="chkHeat" checked>Defence heat</label><label><input type="checkbox" id="chkRays" checked>Utility</label></div>
+     <canvas id="map" aria-label="Projected utility and defensive positions"></canvas>
+     <div id="castKey"></div>
+     <div class="legend"><span>● Defence</span><span>↗ Aim projection</span><span>□ Plant site</span></div>
+    </div>
+    <div id="habits"></div>
+   </section>
+   <section id="recs" aria-live="polite"></section>
+  </main>
+  <section id="tablePane">
+    <div class="head"><div><h2>Execute odds</h2><p id="tblSub"></p></div>
+    <label>Scope<select id="selScope"><option value="all">All teams</option><option value="my">My team only</option><option value="opp">Opponent only</option></select></label>
+    <label>Detail<select id="selTier"><option value="2">Two-part executes</option><option value="1">Single-part</option></select></label></div>
+    <div class="scroll"><table id="tbl">
+    <thead><tr><th data-k="key">Execute</th><th data-k="n">Rounds</th><th data-k="plant">Plant</th><th data-k="win">Round win</th><th data-k="diff">vs base</th><th data-k="fk">First kill</th><th>Verdict</th></tr></thead>
+    <tbody></tbody></table></div>
+    <p id="threshold"></p>
+  </section>
+  <details><summary>How to read the estimates</summary><p id="method"></p></details>
+ </div>
+ <footer id="foot"></footer>
+</div>
+<script src="sample.js"></script>
+<script src="js/model.js"></script>
+<script src="js/scout.js"></script>
+<script src="js/field.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

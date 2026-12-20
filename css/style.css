@@ -1,0 +1,96 @@
+:root{--navy:#10263d;--blue:#214fc3;--mute:#536983;--edge:#d6e0ec;--teal:#62e2db;--orange:#ff995b;--red:#a73932;--mono:Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--navy);background:#edf2f7;font:14px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1460px;padding:0 clamp(14px,3vw,48px);margin:auto}
+button,select,input{font:inherit;cursor:pointer;color:inherit}
+button{background:transparent;border:0;padding:0}
+:focus-visible{outline:3px solid #e48924;outline-offset:3px}
+select{background:white;border:1px solid #bccbdc;padding:8px 10px;border-radius:7px;min-width:0;max-width:100%;font-weight:600}
+select:disabled{opacity:.52}
+header,.field{background:var(--navy);color:white}
+.mast,.head,nav,#segSide,.legend,#castKey,.mix,.cardHead,.sub,.metrics{display:flex;align-items:center;gap:12px}
+.mast{min-height:66px}
+h1,h2,h3,p{margin:0}
+h1{display:flex;gap:10px;align-items:center;font:700 24px/1.1 "Avenir Next",system-ui,sans-serif;letter-spacing:-.7px}
+#source{font:600 12px var(--mono);margin-left:6px;color:#dbe6f4}
+[data-mode=sample] #source{color:#ffcf8e;border:1px solid #977453;background:#332f30;border-radius:5px;padding:5px 9px;white-space:pre}
+#reset{margin-left:auto;font-weight:600;color:white;padding:7px 11px;border:1px solid #54708b;border-radius:6px}
+nav{margin:16px 0;align-items:end;gap:18px}
+nav label:not(.toggle),#tablePane label{display:grid;gap:4px;min-width:0;font-weight:600;color:var(--mute);font-size:12px}
+nav label:not(.toggle){flex:1}
+nav select,#tablePane select{font-size:14px;color:var(--navy);height:38px}
+#segSide{background:#dbe3ee;border-radius:8px;padding:3px;gap:0}
+#segSide button{height:32px;padding:0 18px;border-radius:6px;font-weight:600}
+#segSide [aria-pressed=true],#recover{background:var(--blue);color:white}
+.toggle,.field label{display:flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;font-weight:500}
+.toggle{height:38px}
+input{width:16px;height:16px;margin:0;accent-color:var(--blue)}
+.field input{accent-color:var(--teal)}
+#banner,#failure{background:#fff0cd;color:#644100;padding:9px 14px;margin-bottom:12px;border-radius:6px}
+#failure{margin-top:3rem}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+section{background:white;border:1px solid var(--edge);border-radius:13px;padding:18px}
+h2{font:700 21px/1.2 "Avenir Next",system-ui,sans-serif;letter-spacing:-.6px}
+h3{font-size:15px}
+.head{justify-content:space-between;flex-wrap:wrap}
+.head>:first-child{margin-right:auto}
+p,small,.why,.sub,footer{font-size:13px;color:var(--mute)}
+p{margin-top:7px}
+#mapPane{padding:0;overflow:hidden}
+.field{padding:16px 18px 12px}
+.field label,.legend,#castKey{font-size:12px}
+.field .head{gap:10px}
+canvas{display:block;width:100%;height:clamp(265px,26vw,380px);margin:10px 0}
+.legend,#castKey{flex-wrap:wrap;justify-content:center;gap:5px 16px;color:#cae1f7}
+.legend span:first-child{color:#ffb074}
+.legend span:last-child{color:#ffd18f}
+#castKey{min-height:20px;margin-bottom:4px;font-weight:600;color:var(--teal)}
+#castKey span+span{color:#fff38a}
+#habits{padding:15px 18px}
+.bar{display:flex;border-radius:3px;overflow:hidden;height:8px;margin:10px 0}
+.mix{flex-wrap:wrap;gap:4px 14px;font-size:13px}
+.mix i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.stack-A{background:#325dde}.stack-B{background:#169f9b}.split{background:#9a74cc}.stack-C{background:#de9034}
+#recs{min-height:100%}
+.card{display:block;width:100%;padding:13px 14px;text-align:left;border:1px solid var(--edge);border-radius:9px;margin-top:10px}
+.card:hover{border-color:#628ee0}
+.card[aria-pressed=true]{background:#eef5ff;border-color:#3167d4;box-shadow:inset 4px 0 #3167d4}
+.cardHead{font-size:15px;line-height:1.25}
+.cardHead em{color:#7791af;font-style:normal;padding:0 2px}
+.cardHead strong{font-size:24px;color:var(--blue);margin-left:auto;letter-spacing:-1px}
+.rank{font:600 13px var(--mono);color:var(--blue)}
+.avoid .rank,.avoid strong,.WEAK{color:var(--red)}
+.avoid{border-color:#ebc4c4;background:#fffbfb}
+.avoid[aria-pressed=true]{box-shadow:inset 4px 0 var(--red);background:#fff4f3;border-color:#d78686}
+.STRONG{color:#00785d}
+.sub{justify-content:space-between;margin-top:4px;gap:6px}
+.sub span:last-child{text-align:right}
+.metrics{border-top:1px solid #cedced;margin-top:10px;padding-top:9px;justify-content:space-between;gap:7px}
+.metrics span{font-size:12px;color:var(--mute)}
+.metrics b{display:block;font-size:17px;color:var(--navy)}
+.why{display:block;margin-top:7px}
+.notice{padding:16px 0}
+#tablePane{margin-top:18px}
+#tablePane .head{align-items:end}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:13px;white-space:nowrap;margin-top:12px}
+td,th{padding:10px 9px;border-bottom:1px solid #e6edf4}
+th{background:#f4f7fb;font-size:12px;color:var(--mute)}
+[aria-sort=descending] button:after{content:' ↓'}[aria-sort=ascending] button:after{content:' ↑'}
+th:first-child,td:first-child{text-align:left}
+td:first-child button{font-weight:600;text-align:left}
+tr.sel{background:#eaf2ff}
+tr.grey{color:#63758b;background:#f6f8fb}
+tbody tr:hover{background:#e3edff}
+#empty{text-align:center;padding:70px 16px}
+#recover{padding:9px 14px;margin-top:16px;border-radius:6px}
+details,footer{padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--edge)}
+@media(max-width:1050px){nav{gap:9px}#segSide button{padding:0 10px}.sub,.why{font-size:12px}.cardHead{gap:7px;font-size:14px}}
+@media(max-width:900px){main{grid-template-columns:1fr}nav{flex-wrap:wrap}nav label:not(.toggle){flex:1 1 28%}canvas{height:min(60vw,420px)}#recs{min-height:0}.mast{flex-wrap:wrap;padding-block:12px}}
+@media(max-width:580px){h1{font-size:20px}h1 svg{width:26px}.mast{gap:7px}#source{order:3;margin:0;font-size:11px}nav label:not(.toggle){flex-basis:42%}nav label:nth-child(3){flex-basis:100%}nav{justify-content:space-between}section,#habits,.field{padding:13px}canvas{height:71vw}.field .head h2{width:100%}.card{padding:10px}.metrics span{font-size:11px}.cardHead strong{font-size:20px}.sub{font-size:11px}#tablePane .head>div{width:100%}#tablePane label{flex:1}.mix,.mix small{font-size:12px}}
+
+.drill{margin-top:14px;padding:11px 12px;background:#f1f5f9;border-radius:7px;color:#334e68}
+@media(max-width:580px){.cardHead{font-size:13px}.sub{align-items:start}#source{white-space:normal}}
